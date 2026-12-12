@@ -65,7 +65,9 @@ public static class SubtitleFile
         };
 
     /// <summary>
-    /// Grava em UTF-8 com BOM ou ANSI conforme <see cref="SubtitleWriteOptions.Utf8"/> (padrão: o documento).
+    /// Grava em UTF-8 com BOM, ou ANSI só quando <see cref="SubtitleWriteOptions.Utf8"/> é falso. Mudança do
+    /// VisualSubSyncNET (pedido em 12/12/2026): o legado seguia a codificação do documento; agora o padrão é
+    /// sempre UTF-8 com BOM.
     /// CUE é sempre ANSI, como no legado. <paramref name="formatOf"/> escolhe o formato por outro
     /// arquivo: a cópia automática (.bak) sai no formato da legenda do projeto.
     /// </summary>
@@ -75,7 +77,7 @@ public static class SubtitleFile
         options ??= new SubtitleWriteOptions();
         string extension = Extension(formatOf ?? path);
         string text = Format(document, extension, options);
-        bool utf8 = extension != ".cue" && (options.Utf8 ?? document.IsUtf8);
+        bool utf8 = extension != ".cue" && (options.Utf8 ?? true);
         TextFileWriter.Write(path, text, utf8);
     }
 

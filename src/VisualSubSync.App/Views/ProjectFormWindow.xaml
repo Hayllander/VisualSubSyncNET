@@ -108,7 +108,9 @@
       <ComboBoxItem Content="SSA" />
       <ComboBoxItem Content="ASS" />
     </ComboBox>
-    <CheckBox x:Name="SaveAsUtf8Check" Canvas.Left="14" Canvas.Top="444" Width="92" Height="22" Content="Save as UTF8" />
+    <!-- Sempre UTF-8 com BOM (12/12/2026): marcada e travada. -->
+    <CheckBox x:Name="SaveAsUtf8Check" Canvas.Left="14" Canvas.Top="444" Width="92" Height="22" Content="Save as UTF8"
+              IsChecked="True" IsEnabled="False" ToolTip="Subtitles are always saved as UTF-8 with BOM" />
     <CheckBox Canvas.Left="124" Canvas.Top="444" Width="183" Height="21" IsEnabled="False"
               Content="Select translate mode on creation" />
 

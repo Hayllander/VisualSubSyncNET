@@ -35,9 +35,6 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     private static readonly string[] SaveAsExtensions = ["", ".srt", ".srt", ".ssa", ".ass", ".cue", ".txt", ".csv"];
 
-    private const string CharsetWarning =
-        "Subtitles contain some characters that may not be saved correctly, the file will be saved in Unicode UTF-8 starting from now.";
-
     /// <summary>StartEndPlayingDuration: trecho tocado por "Play/Loop selection start/end".</summary>
     private const int StartEndPlayingDuration = 500;
 
@@ -353,7 +350,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
         await LoadProject(form.ProjectFile).ConfigureAwait(true);
         // IsUTF8 fica no documento (no legado, CurrentProject.IsUTF8 depois de LoadProject).
-        _document.IsUtf8 = form.SaveAsUtf8;
+        _document.IsUtf8 = true; // sempre UTF-8 com BOM (12/12/2026)
     }
 
     /// <summary>TMainForm.LoadProject: forma de onda, legendas, VO, áudio, vídeo e script.</summary>
@@ -480,11 +477,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
         if (DelphiTrim(Project.SubtitlesFile).Length > 0)
         {
-            if (SubtitleFile.PromoteToUtf8IfNeeded(_document))
-            {
-                _dialogs.ShowWarning(CharsetWarning);
-            }
-
+            // Sempre UTF-8 com BOM (12/12/2026): o aviso de troca ANSI → UTF-8 do legado não se aplica mais.
+            _document.IsUtf8 = true;
             if (SaveTo(Project.SubtitlesFile, BaseWriteOptions))
             {
                 IsDirty = false;
@@ -572,11 +566,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
                 project.SubtitlesFile = form.SubtitlesFile;
                 if (!File.Exists(project.SubtitlesFile))
                 {
-                    if (SubtitleFile.PromoteToUtf8IfNeeded(_document))
-                    {
-                        _dialogs.ShowWarning(CharsetWarning);
-                    }
-
+                    _document.IsUtf8 = true;
                     if (!SaveTo(form.SubtitlesFile, BaseWriteOptions with { PreviousExtension = Path.GetExtension(previous) }))
                     {
                         project.SubtitlesFile = previous;
@@ -667,11 +657,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             projectChanged = true;
         }
 
-        if (_document.IsUtf8 != form.SaveAsUtf8)
-        {
-            _document.IsUtf8 = form.SaveAsUtf8;
-            projectChanged = true;
-        }
+        _document.IsUtf8 = true; // sempre UTF-8 com BOM (12/12/2026)
 
         if (projectChanged)
         {

@@ -54,7 +54,7 @@ public sealed class EnhancedPluginTests
         var names = PluginEnumerator.Enumerate(PluginPath, context, log.Add).Select(p => p.Name).ToList();
         Assert.Empty(log);
         Assert.Equal(
-            ["Audio sync", "Duration", "Greek typography", "ITASA - Common errors", "ITASA - Row splitter", "Line balance", "Overlapping & minimum blank", "Speed", "Too long line", "Too many lines", "Un-closed tags"],
+            ["Audio sync", "Audio sync (end)", "Duration", "Greek typography", "ITASA - Common errors", "ITASA - Row splitter", "Line balance", "Overlapping & minimum blank", "Speed", "Too long line", "Too many lines", "Un-closed tags"],
             names);
     }
 

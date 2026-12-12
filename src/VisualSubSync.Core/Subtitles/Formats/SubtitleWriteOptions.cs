@@ -6,7 +6,7 @@ public sealed record SubtitleWriteOptions
     /// <summary>Extensão do arquivo anterior (".srt", ".ass"...) quando o formato muda; decide a conversão de marcas.</summary>
     public string PreviousExtension { get; init; } = string.Empty;
 
-    /// <summary>Grava em UTF-8 com BOM; falso = ANSI. Por padrão segue <see cref="SubtitleDocument.IsUtf8"/>.</summary>
+    /// <summary>Grava em UTF-8 com BOM; falso = ANSI. Padrão (nulo): sempre UTF-8 com BOM.</summary>
     public bool? Utf8 { get; init; }
 
     /// <summary>Tamanho do vídeo aberto, para PlayResX/PlayResY do cabeçalho SSA/ASS padrão.</summary>

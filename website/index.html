@@ -461,7 +461,7 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <span class="eyebrow">Version 2.0.0-alpha.17 · November 22, 2026</span>
+          <span class="eyebrow">Version 2.0.0-alpha.19 · December 11, 2026</span>
           <h1>Subtitle timing on the waveform, rebuilt for today's Windows.</h1>
           <p class="lead">
             VisualSubSync.NET is a free port of the classic VisualSubSync (2013) to .NET 10 and WPF.
@@ -469,7 +469,7 @@
             and keep the same menus, shortcuts and workflow you already know.
           </p>
           <div class="actions" id="download">
-            <a class="button" href="https://github.com/Hayllander/VisualSubSyncNET/releases/download/v2.0.0-alpha.17/VisualSubSyncNET-2.0.0-alpha.17-Setup.exe">
+            <a class="button" href="https://github.com/Hayllander/VisualSubSyncNET/releases/download/v2.0.0-alpha.19/VisualSubSyncNET-2.0.0-alpha.19-Setup.exe">
               Download for Windows
               <small>Installer · 64-bit · 117 MB</small>
             </a>
@@ -493,31 +493,29 @@
 
     <section id="whats-new">
       <div class="wrap">
-        <h2>What's new in alpha.17</h2>
+        <h2>What's new in alpha.19</h2>
         <p class="section-intro">The latest releases focus on making daily editing faster.</p>
         <div class="news">
           <article class="card">
-            <h3>Drag and drop <span class="tag-new">New</span></h3>
+            <h3>Audio sync (end) <span class="tag-new">New</span></h3>
             <p>
-              Drop a <code>.vssprj</code> on the window to open it. Drop a video and/or a subtitle
-              (also <code>.wav</code> or <code>.peak</code>) and <strong>New Project</strong> opens
-              already filled in. A second subtitle becomes the VO subtitle.
+              A new error check that finds subtitles staying on screen after the voice has ended.
+              The default limit is 500 ms and can be changed in Preferences. Needs the waveform;
+              check each error by ear.
             </p>
           </article>
           <article class="card">
-            <h3>Text in uppercase</h3>
+            <h3>Always saved as UTF-8</h3>
             <p>
-              <kbd>Ctrl</kbd>+<kbd>U</kbd>, or the subtitle list right-click menu, turns the selected
-              subtitles to uppercase, keeping the tags, in one undo step. The shortcut can be changed
-              in Preferences → Hotkeys.
+              Save, Save as and the automatic backup always write UTF-8 with BOM, whatever the
+              encoding of the file you opened, so accents never get lost. CUE files stay ANSI.
             </p>
           </article>
           <article class="card">
-            <h3>Shortcuts in the Error report</h3>
+            <h3>Fix errors with Ins</h3>
             <p>
-              With the Error report window focused, the main shortcuts (navigate, play, adjust times)
-              keep working, like in the original. <kbd>Esc</kbd> closes it and <kbd>Del</kbd> does
-              Clear &amp; Forget.
+              In the Error report window, <kbd>Ins</kbd> does <strong>Fix selected errors</strong>,
+              next to <kbd>Del</kbd> for Clear &amp; Forget and <kbd>Esc</kbd> to close.
             </p>
           </article>
         </div>
@@ -550,7 +548,7 @@
           </article>
           <article class="card">
             <h3>Audio sync check <span class="tag-new">New</span></h3>
-            <p>Reports subtitles that start too early or too late compared with the voice in the waveform.</p>
+            <p>Reports subtitles that start too early or too late compared with the voice in the waveform, or stay on screen after it ends.</p>
           </article>
           <article class="card">
             <h3>Line balance <span class="tag-new">New</span></h3>
@@ -580,7 +578,7 @@
             <li>
               <strong>Download the installer</strong>
               Click <a href="#download">Download for Windows</a> to get
-              <code>VisualSubSyncNET-2.0.0-alpha.17-Setup.exe</code>.
+              <code>VisualSubSyncNET-2.0.0-alpha.19-Setup.exe</code>.
             </li>
             <li>
               <strong>Run it</strong>
@@ -614,8 +612,8 @@
             <li>Projects (<code>.vssprj</code>) are compatible with the original VisualSubSync.</li>
           </ul>
           <p class="sha">
-            SHA-256 of the alpha.17 installer:<br>
-            <code>60c344308aa11512219ba49008ec017e224b4ca0bf6829ea96d3889645fec33f</code>
+            SHA-256 of the alpha.19 installer:<br>
+            <code>7602ba72ead206586fb8431a7a9aa299e457f3f6375b5e12b137f9912c15d361</code>
           </p>
         </div>
       </div>
@@ -630,6 +628,19 @@
         </p>
         <div class="changelog">
           <details open>
+            <summary>2.0.0-alpha.19 <span>December 11, 2026</span></summary>
+            <ul>
+              <li>New <strong>Audio sync (end)</strong> check: subtitles that stay on screen after the voice ends.</li>
+              <li>Subtitles are always saved as UTF-8 with BOM (CUE stays ANSI).</li>
+            </ul>
+          </details>
+          <details>
+            <summary>2.0.0-alpha.18 <span>November 27, 2026</span></summary>
+            <ul>
+              <li><kbd>Ins</kbd> does Fix selected errors in the Error report window.</li>
+            </ul>
+          </details>
+          <details>
             <summary>2.0.0-alpha.17 <span>November 22, 2026</span></summary>
             <ul>
               <li>Drag and drop of projects, videos, subtitles, WAV and peak files onto the main window.</li>
@@ -738,7 +749,7 @@
       ["Install", "Instalação", "Instalación"],
       ["Changelog", "Histórico", "Historial"],
       ["Help", "Ajuda", "Ayuda"],
-      ["Version 2.0.0-alpha.17 · November 22, 2026", "Versão 2.0.0-alpha.17 · 22 de novembro de 2026", "Versión 2.0.0-alpha.17 · 22 de noviembre de 2026"],
+      ["Version 2.0.0-alpha.19 · December 11, 2026", "Versão 2.0.0-alpha.19 · 11 de dezembro de 2026", "Versión 2.0.0-alpha.19 · 11 de diciembre de 2026"],
       ["Subtitle timing on the waveform, rebuilt for today's Windows.",
        "Sincronização de legendas na forma de onda, refeita para o Windows atual.",
        "Sincronización de subtítulos sobre la forma de onda, rehecha para el Windows actual."],
@@ -754,22 +765,22 @@
       ["Main window: waveform with subtitles, video preview, subtitle list and editor.",
        "Janela principal: forma de onda com as legendas, vídeo, lista de legendas e editor.",
        "Ventana principal: forma de onda con los subtítulos, vídeo, lista de subtítulos y editor."],
-      ["What's new in alpha.17", "Novidades da alpha.17", "Novedades de la alpha.17"],
+      ["What's new in alpha.19", "Novidades da alpha.19", "Novedades de la alpha.19"],
       ["The latest releases focus on making daily editing faster.",
        "As últimas versões deixam a edição do dia a dia mais rápida.",
        "Las últimas versiones hacen más rápida la edición del día a día."],
-      ["Drag and drop <span class=\"tag-new\">New</span>", "Arrastar e soltar <span class=\"tag-new\">Novo</span>", "Arrastrar y soltar <span class=\"tag-new\">Nuevo</span>"],
-      ["Drop a <code>.vssprj</code> on the window to open it. Drop a video and/or a subtitle (also <code>.wav</code> or <code>.peak</code>) and <strong>New Project</strong> opens already filled in. A second subtitle becomes the VO subtitle.",
-       "Solte um <code>.vssprj</code> na janela para abri-lo. Solte um vídeo e/ou uma legenda (também <code>.wav</code> ou <code>.peak</code>) e o <strong>New Project</strong> abre já preenchido. Uma segunda legenda vira a legenda VO.",
-       "Suelta un <code>.vssprj</code> en la ventana para abrirlo. Suelta un vídeo y/o un subtítulo (también <code>.wav</code> o <code>.peak</code>) y <strong>New Project</strong> se abre ya completado. Un segundo subtítulo pasa a ser el subtítulo VO."],
-      ["Text in uppercase", "Texto em maiúsculas", "Texto en mayúsculas"],
-      ["<kbd>Ctrl</kbd>+<kbd>U</kbd>, or the subtitle list right-click menu, turns the selected subtitles to uppercase, keeping the tags, in one undo step. The shortcut can be changed in Preferences → Hotkeys.",
-       "<kbd>Ctrl</kbd>+<kbd>U</kbd>, ou o menu do botão direito da lista, passa as legendas selecionadas para maiúsculas, mantendo as tags, em um único passo de desfazer. O atalho pode ser trocado em Preferences → Hotkeys.",
-       "<kbd>Ctrl</kbd>+<kbd>U</kbd>, o el menú del botón derecho de la lista, pasa los subtítulos seleccionados a mayúsculas, conservando las etiquetas, en un solo paso de deshacer. El atajo se puede cambiar en Preferences → Hotkeys."],
-      ["Shortcuts in the Error report", "Atalhos no Error report", "Atajos en el Error report"],
-      ["With the Error report window focused, the main shortcuts (navigate, play, adjust times) keep working, like in the original. <kbd>Esc</kbd> closes it and <kbd>Del</kbd> does Clear &amp; Forget.",
-       "Com a janela Error report em foco, os atalhos da janela principal (navegar, tocar, ajustar tempos) continuam funcionando, como no original. <kbd>Esc</kbd> fecha a janela e <kbd>Del</kbd> faz o Clear &amp; Forget.",
-       "Con la ventana Error report activa, los atajos de la ventana principal (navegar, reproducir, ajustar tiempos) siguen funcionando, como en el original. <kbd>Esc</kbd> la cierra y <kbd>Del</kbd> hace Clear &amp; Forget."],
+      ["Audio sync (end) <span class=\"tag-new\">New</span>", "Audio sync (end) <span class=\"tag-new\">Novo</span>", "Audio sync (end) <span class=\"tag-new\">Nuevo</span>"],
+      ["A new error check that finds subtitles staying on screen after the voice has ended. The default limit is 500 ms and can be changed in Preferences. Needs the waveform; check each error by ear.",
+       "Uma nova verificação de erros que encontra legendas que ficam na tela depois que a fala acabou. O limite padrão é de 500 ms e pode ser trocado nas Preferences. Precisa da forma de onda; confira cada erro ouvindo.",
+       "Una nueva comprobación de errores que encuentra subtítulos que siguen en pantalla después de que la voz terminó. El límite predeterminado es de 500 ms y se puede cambiar en Preferences. Necesita la forma de onda; comprueba cada error escuchando."],
+      ["Always saved as UTF-8", "Sempre salvo em UTF-8", "Siempre guardado en UTF-8"],
+      ["Save, Save as and the automatic backup always write UTF-8 with BOM, whatever the encoding of the file you opened, so accents never get lost. CUE files stay ANSI.",
+       "Salvar, Salvar como e o backup automático sempre gravam em UTF-8 com BOM, qualquer que seja a codificação do arquivo aberto, então os acentos nunca se perdem. Os arquivos CUE continuam em ANSI.",
+       "Guardar, Guardar como y la copia de seguridad automática siempre escriben UTF-8 con BOM, sea cual sea la codificación del archivo abierto, así que los acentos nunca se pierden. Los archivos CUE siguen en ANSI."],
+      ["Fix errors with Ins", "Corrigir erros com Ins", "Corregir errores con Ins"],
+      ["In the Error report window, <kbd>Ins</kbd> does <strong>Fix selected errors</strong>, next to <kbd>Del</kbd> for Clear &amp; Forget and <kbd>Esc</kbd> to close.",
+       "Na janela Error report, <kbd>Ins</kbd> faz o <strong>Fix selected errors</strong>, junto com <kbd>Del</kbd> para o Clear &amp; Forget e <kbd>Esc</kbd> para fechar.",
+       "En la ventana Error report, <kbd>Ins</kbd> hace <strong>Fix selected errors</strong>, junto con <kbd>Del</kbd> para Clear &amp; Forget y <kbd>Esc</kbd> para cerrar."],
       ["Everything from VisualSubSync 1.0.1 was ported, with the look of VisualSubSync Enhanced 1.2.29. Features marked new exist only in VisualSubSync.NET.",
        "Tudo do VisualSubSync 1.0.1 foi portado, com o visual do VisualSubSync Enhanced 1.2.29. Os recursos marcados como novos existem só no VisualSubSync.NET.",
        "Todo lo de VisualSubSync 1.0.1 fue portado, con el aspecto de VisualSubSync Enhanced 1.2.29. Las funciones marcadas como nuevas existen solo en VisualSubSync.NET."],
@@ -790,9 +801,9 @@
        "Os plugins JavaScript do VisualSubSync Enhanced, com o Fix no botão direito para cada problema.",
        "Los plugins JavaScript de VisualSubSync Enhanced, con Fix en el botón derecho para cada problema."],
       ["Audio sync check <span class=\"tag-new\">New</span>", "Sincronia com o áudio <span class=\"tag-new\">Novo</span>", "Sincronía con el audio <span class=\"tag-new\">Nuevo</span>"],
-      ["Reports subtitles that start too early or too late compared with the voice in the waveform.",
-       "Aponta legendas que começam cedo ou tarde demais em relação à voz na forma de onda.",
-       "Señala subtítulos que empiezan demasiado pronto o demasiado tarde respecto a la voz en la forma de onda."],
+      ["Reports subtitles that start too early or too late compared with the voice in the waveform, or stay on screen after it ends.",
+       "Aponta legendas que começam cedo ou tarde demais em relação à voz na forma de onda, ou que ficam na tela depois que ela acaba.",
+       "Señala subtítulos que empiezan demasiado pronto o demasiado tarde respecto a la voz en la forma de onda, o que siguen en pantalla después de que termina."],
       ["Line balance <span class=\"tag-new\">New</span>", "Equilíbrio de linhas <span class=\"tag-new\">Novo</span>", "Equilibrio de líneas <span class=\"tag-new\">Nuevo</span>"],
       ["Finds two-line subtitles that fit on one line or are badly split, and rebreaks them on Fix.",
        "Encontra legendas de duas linhas que cabem em uma só ou estão mal divididas, e refaz a quebra no Fix.",
@@ -809,9 +820,9 @@
       ["Opens old VisualSubSync projects and settings. Exports to CUE, TXT and CSV.",
        "Abre projetos e configurações do VisualSubSync antigo. Exporta para CUE, TXT e CSV.",
        "Abre proyectos y configuraciones del VisualSubSync antiguo. Exporta a CUE, TXT y CSV."],
-      ["<strong>Download the installer</strong> Click <a href=\"#download\">Download for Windows</a> to get <code>VisualSubSyncNET-2.0.0-alpha.17-Setup.exe</code>.",
-       "<strong>Baixe o instalador</strong> Clique em <a href=\"#download\">Baixar para Windows</a> para obter o <code>VisualSubSyncNET-2.0.0-alpha.17-Setup.exe</code>.",
-       "<strong>Descarga el instalador</strong> Haz clic en <a href=\"#download\">Descargar para Windows</a> para obtener <code>VisualSubSyncNET-2.0.0-alpha.17-Setup.exe</code>."],
+      ["<strong>Download the installer</strong> Click <a href=\"#download\">Download for Windows</a> to get <code>VisualSubSyncNET-2.0.0-alpha.19-Setup.exe</code>.",
+       "<strong>Baixe o instalador</strong> Clique em <a href=\"#download\">Baixar para Windows</a> para obter o <code>VisualSubSyncNET-2.0.0-alpha.19-Setup.exe</code>.",
+       "<strong>Descarga el instalador</strong> Haz clic en <a href=\"#download\">Descargar para Windows</a> para obtener <code>VisualSubSyncNET-2.0.0-alpha.19-Setup.exe</code>."],
       ["<strong>Run it</strong> The installer is not signed yet, so Windows may show \"Windows protected your PC\". Click <em>More info</em>, then <em>Run anyway</em>.",
        "<strong>Execute</strong> O instalador ainda não é assinado, então o Windows pode mostrar \"O Windows protegeu o computador\". Clique em <em>Mais informações</em> e depois em <em>Executar assim mesmo</em>.",
        "<strong>Ejecútalo</strong> El instalador aún no está firmado, así que Windows puede mostrar \"Windows protegió su PC\". Haz clic en <em>Más información</em> y luego en <em>Ejecutar de todas formas</em>."],
@@ -835,12 +846,23 @@
       ["Projects (<code>.vssprj</code>) are compatible with the original VisualSubSync.",
        "Os projetos (<code>.vssprj</code>) são compatíveis com o VisualSubSync original.",
        "Los proyectos (<code>.vssprj</code>) son compatibles con el VisualSubSync original."],
-      ["SHA-256 of the alpha.17 installer:<br> <code>60c344308aa11512219ba49008ec017e224b4ca0bf6829ea96d3889645fec33f</code>",
-       "SHA-256 do instalador da alpha.17:<br> <code>60c344308aa11512219ba49008ec017e224b4ca0bf6829ea96d3889645fec33f</code>",
-       "SHA-256 del instalador de la alpha.17:<br> <code>60c344308aa11512219ba49008ec017e224b4ca0bf6829ea96d3889645fec33f</code>"],
+      ["SHA-256 of the alpha.19 installer:<br> <code>7602ba72ead206586fb8431a7a9aa299e457f3f6375b5e12b137f9912c15d361</code>",
+       "SHA-256 do instalador da alpha.19:<br> <code>7602ba72ead206586fb8431a7a9aa299e457f3f6375b5e12b137f9912c15d361</code>",
+       "SHA-256 del instalador de la alpha.19:<br> <code>7602ba72ead206586fb8431a7a9aa299e457f3f6375b5e12b137f9912c15d361</code>"],
       ["This is an alpha: the port is complete, and real-world testing is ongoing. Full notes are on the <a href=\"https://github.com/Hayllander/VisualSubSyncNET/releases\" target=\"_blank\" rel=\"noopener\">releases page</a>.",
        "Esta é uma versão alfa: a migração está completa e os testes em uso real continuam. As notas completas estão na <a href=\"https://github.com/Hayllander/VisualSubSyncNET/releases\" target=\"_blank\" rel=\"noopener\">página de versões</a>.",
        "Esta es una versión alfa: la migración está completa y las pruebas en uso real continúan. Las notas completas están en la <a href=\"https://github.com/Hayllander/VisualSubSyncNET/releases\" target=\"_blank\" rel=\"noopener\">página de versiones</a>."],
+      ["2.0.0-alpha.19 <span>December 11, 2026</span>", "2.0.0-alpha.19 <span>11 de dezembro de 2026</span>", "2.0.0-alpha.19 <span>11 de diciembre de 2026</span>"],
+      ["2.0.0-alpha.18 <span>November 27, 2026</span>", "2.0.0-alpha.18 <span>27 de novembro de 2026</span>", "2.0.0-alpha.18 <span>27 de noviembre de 2026</span>"],
+      ["New <strong>Audio sync (end)</strong> check: subtitles that stay on screen after the voice ends.",
+       "Nova verificação <strong>Audio sync (end)</strong>: legendas que ficam na tela depois que a fala acaba.",
+       "Nueva comprobación <strong>Audio sync (end)</strong>: subtítulos que siguen en pantalla después de que termina la voz."],
+      ["Subtitles are always saved as UTF-8 with BOM (CUE stays ANSI).",
+       "As legendas são sempre salvas em UTF-8 com BOM (o CUE continua em ANSI).",
+       "Los subtítulos siempre se guardan en UTF-8 con BOM (CUE sigue en ANSI)."],
+      ["<kbd>Ins</kbd> does Fix selected errors in the Error report window.",
+       "<kbd>Ins</kbd> faz o Fix selected errors na janela Error report.",
+       "<kbd>Ins</kbd> hace Fix selected errors en la ventana Error report."],
       ["2.0.0-alpha.17 <span>November 22, 2026</span>", "2.0.0-alpha.17 <span>22 de novembro de 2026</span>", "2.0.0-alpha.17 <span>22 de noviembre de 2026</span>"],
       ["2.0.0-alpha.16 <span>November 2026</span>", "2.0.0-alpha.16 <span>novembro de 2026</span>", "2.0.0-alpha.16 <span>noviembre de 2026</span>"],
       ["2.0.0-alpha.15 <span>November 2026</span>", "2.0.0-alpha.15 <span>novembro de 2026</span>", "2.0.0-alpha.15 <span>noviembre de 2026</span>"],

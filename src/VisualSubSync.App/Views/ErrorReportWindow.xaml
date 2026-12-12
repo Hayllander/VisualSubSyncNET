@@ -44,7 +44,7 @@
       <ListBox.ContextMenu>
         <!-- ErrorListPopupMenu (layout e itens do Enhanced). -->
         <ContextMenu>
-          <MenuItem x:Name="pmiFixError" Header="Fix selected errors" Click="OnFixSelected" />
+          <MenuItem x:Name="pmiFixError" Header="Fix selected errors" InputGestureText="Ins" Click="OnFixSelected" />
           <MenuItem x:Name="pmiFixAllXXX" Header="Fix all errors of same type (color)" Click="OnFixAllSameType" />
           <MenuItem x:Name="pmiFixAllYYY" Header="Fix all errors with same error msg" Click="OnFixAllSameMessage" />
           <Separator />

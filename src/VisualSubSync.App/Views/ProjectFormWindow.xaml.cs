@@ -83,7 +83,7 @@ public partial class ProjectFormWindow : Window
         ProjectFileEdit.Text = data.ProjectFile;
         PeakFileEdit.Text = data.PeakFile.Length == 0 ? LeaveEmpty : data.PeakFile;
         WavSelectMode(data.WavMode);
-        SaveAsUtf8Check.IsChecked = data.SaveAsUtf8;
+        SaveAsUtf8Check.IsChecked = true; // sempre UTF-8 com BOM (12/12/2026)
         UpdateFormatCombobox();
         UpdateColor();
         UpdateExtractEnabled();
@@ -98,7 +98,7 @@ public partial class ProjectFormWindow : Window
         SubtitleFileEdit.Text = string.Empty;
         SubtitleVOEdit.Text = string.Empty;
         ProjectFileEdit.Text = string.Empty;
-        SaveAsUtf8Check.IsChecked = false;
+        SaveAsUtf8Check.IsChecked = true;
         SubtitleFormatCombo.SelectedIndex = 0;
         UpdateExtractEnabled();
         ClearAudioTracks();

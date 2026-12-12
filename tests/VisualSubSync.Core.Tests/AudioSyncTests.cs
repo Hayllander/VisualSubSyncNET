@@ -59,11 +59,29 @@ public sealed class AudioSyncTests
     }
 
     [Fact]
+    public void Audio_sync_end_reports_subtitles_that_stay_after_the_voice()
+    {
+        var subs = new List<Subtitle>
+        {
+            new() { StartMs = 1000, StopMs = 3000, Text = "Late end" }, // voz até 2000
+            new() { StartMs = 4000, StopMs = 5000, Text = "Ok" },       // voz até 4800
+            new() { StartMs = 7000, StopMs = 8000, Text = "Silent" },   // sem voz: fica com o Audio sync
+            new() { StartMs = 9000, StopMs = 10000, Text = "Voice on" }, // voz passa do fim
+        };
+        var context = new PluginContext { Audio = new AudioLevels(Peaks(12000, (1000, 2000), (4000, 4800), (9000, 10500))) };
+        var log = new List<string>();
+        var settings = PluginSettings.Build(PluginPath, context, log.Add);
+        var errors = ErrorChecker.Check(subs, PluginPath, context, settings, log.Add).Where(e => e.PluginName == "Audio sync (end)").ToList();
+        Assert.Empty(log);
+        Assert.Equal(["Late end: ends 1000 ms after the voice"], errors.Select(e => e.Subtitle.Text + ": " + e.ErrorMessage));
+    }
+
+    [Fact]
     public void Audio_sync_is_quiet_without_a_waveform()
     {
         var subs = new List<Subtitle> { new() { StartMs = 1000, StopMs = 3000, Text = "A" } };
         var context = new PluginContext();
         var settings = PluginSettings.Build(PluginPath, context, null);
-        Assert.DoesNotContain(ErrorChecker.Check(subs, PluginPath, context, settings, null), e => e.PluginName == "Audio sync");
+        Assert.DoesNotContain(ErrorChecker.Check(subs, PluginPath, context, settings, null), e => e.PluginName is "Audio sync" or "Audio sync (end)");
     }
 }

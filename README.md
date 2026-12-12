@@ -8,29 +8,29 @@ behaves*, and **VisualSubSync Enhanced 1.2.29** is the *visual* reference (layou
 tooltips, icons, shortcuts and colours). Neither the original nor the Enhanced sources are modified
 by this project.
 
-**Current version: `2.0.0-alpha.17`** (2026-11-22) —
-[**Download the Windows installer**](https://github.com/Hayllander/VisualSubSyncNET/releases/download/v2.0.0-alpha.17/VisualSubSyncNET-2.0.0-alpha.17-Setup.exe)
+**Current version: `2.0.0-alpha.19`** (2026-12-11) —
+[**Download the Windows installer**](https://github.com/Hayllander/VisualSubSyncNET/releases/download/v2.0.0-alpha.19/VisualSubSyncNET-2.0.0-alpha.19-Setup.exe)
 (64-bit, 117 MB) · [All releases](https://github.com/Hayllander/VisualSubSyncNET/releases) ·
 [Project page](http://legendasrt.com.br/VisualSubSyncNET/)
 
 ![VisualSubSync.NET main window: waveform with subtitles, video, subtitle list and editor](website/images/main-window.png)
 
-## What's new in alpha.17
+## What's new in alpha.19
 
-- **Drag and drop files onto the main window.** Dropping a `.vssprj` opens the project; dropping a
-  video and/or subtitle (also `.wav` or `.peak`) opens **New Project** already filled in, and a
-  second subtitle becomes the VO subtitle. New in VisualSubSync.NET.
-- **Text in uppercase** (`Ctrl+U`, configurable) in the subtitle list context menu, keeping tags,
-  in a single undo step.
-- **Error report shortcuts:** with the Error report focused, the main window shortcuts keep working
-  like in the original; `Esc` closes it and `Del` does Clear & Forget.
+- **Audio sync (end) check.** Reports subtitles that stay on screen after the voice has ended
+  (lighter green; default limit 500 ms, adjustable in Preferences). Needs the waveform. New in
+  VisualSubSync.NET.
+- **Always saved as UTF-8 with BOM.** Save, Save as and the automatic backup write UTF-8 with BOM
+  whatever the encoding of the opened file; CUE export stays ANSI.
+- **Fix errors with `Ins`** (alpha.18): in the Error report, `Ins` does Fix selected errors, next to
+  `Del` for Clear & Forget and `Esc` to close.
 
 See the [release notes](docs/releases/) for every version.
 
 ## Installing
 
-1. Download `VisualSubSyncNET-2.0.0-alpha.17-Setup.exe` from the link above.
-   SHA-256: `60c344308aa11512219ba49008ec017e224b4ca0bf6829ea96d3889645fec33f`
+1. Download `VisualSubSyncNET-2.0.0-alpha.19-Setup.exe` from the link above.
+   SHA-256: `7602ba72ead206586fb8431a7a9aa299e457f3f6375b5e12b137f9912c15d361`
 2. Run it. The installer is not signed yet, so Windows SmartScreen may warn you: click
    **More info → Run anyway**.
 3. It installs to `C:\Program Files\VisualSubSyncNET` with a Start menu shortcut. A new version
@@ -43,7 +43,7 @@ Requirements: Windows 10 or 11, 64-bit. No .NET runtime or codecs need to be ins
 
 ## Table of contents
 
-- [What's new in alpha.17](#whats-new-in-alpha17)
+- [What's new in alpha.19](#whats-new-in-alpha19)
 - [Installing](#installing)
 - [Overview](#overview)
 - [Features](#features)

@@ -69,6 +69,18 @@ public sealed class ExportAndEncodingTests : IDisposable
     }
 
     [Fact]
+    public void Save_defaults_to_utf8_with_bom_even_for_ansi_documents()
+    {
+        var doc = Doc((0, 1000, "Ação"));
+        doc.IsUtf8 = false;
+        string path = Path.Combine(_dir, "default.srt");
+        SubtitleFile.Save(doc, path);
+        byte[] bytes = File.ReadAllBytes(path);
+        Assert.Equal([0xEF, 0xBB, 0xBF], bytes[..3]);
+        Assert.Equal(SrtFormat.Format(doc), Encoding.UTF8.GetString(bytes[3..]));
+    }
+
+    [Fact]
     public void Ascii_without_bom_stays_ansi_and_cue_is_always_ansi()
     {
         string path = Path.Combine(_dir, "c.srt");

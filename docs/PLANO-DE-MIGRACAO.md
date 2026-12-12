@@ -1180,7 +1180,9 @@ Pedido do usuário: detectar no Error checking a legenda que começa antes da fa
 - **Funções novas para os plugins:** `VSSCore.GetAudioLevel(Start, Stop)` devolve o nível em 0–100, ou -1 sem forma de onda. `VSSCore.FindAudio(From, To, Level, Above)` devolve o primeiro ponto, de From para To (para trás se To < From), em que o áudio fica acima de Level (Above true) ou abaixo dele; para trás devolve onde o trecho achado acaba, e -1 se não houver. Estão descritas no `jsplugin/readme.txt`.
 - **Plugin `jsplugin/audio_sync.js`:** aponta "starts N ms before the voice" (silêncio no começo acima de ParamMaxEarlyStart, 300 ms), "starts N ms after the voice" (a fala começou antes da legenda mais de ParamMaxLateStart, 300 ms; procura o silêncio até ParamLookBack, 2000 ms, sem passar do fim da legenda anterior) e "no voice found" (ParamReportNoVoice). ParamVoiceLevel (10 %) é o nível que conta como fala. Sem forma de onda, o plugin não aponta nada.
 - **Testes:** `AudioSyncTests` com picos sintéticos.
-- A pasta `jsplugin` continua sendo a do Enhanced sem alteração, mais `audio_sync.js` e a seção nova no fim do `readme.txt`.
+- **Plugin `jsplugin/audio_sync_end.js` ("Audio sync (end)", 12/12/2026):** o contrário do Audio sync, no fim da legenda: aponta "ends N ms after the voice" quando a fala já acabou e a legenda continua na tela por mais de ParamMaxLateEnd (500 ms). Procura para trás, a partir do fim da legenda, onde a última fala acaba. ParamVoiceLevel (10 %) como no Audio sync; sem fala ou sem forma de onda, não aponta nada.
+- **Gravação sempre em UTF-8 com BOM (12/12/2026):** `SubtitleFile.Save` grava UTF-8 com BOM por padrão, qualquer que seja a codificação do arquivo aberto (CUE continua ANSI). A caixa "Save as UTF8" do projeto fica marcada e travada, e o aviso de troca ANSI → UTF-8 saiu.
+- A pasta `jsplugin` continua sendo a do Enhanced sem alteração, mais `audio_sync.js`, `audio_sync_end.js` e a seção nova no fim do `readme.txt`.
 
 ## Clear & Forget e os Clear por mensagem — 27/10/2026 (2.0.0-alpha.10)
 
@@ -1260,3 +1262,11 @@ Testes: `DroppedFilesTests` (classificação dos arquivos).
 ## Publicação alpha.17 — 22/11/2026
 
 Build Release sem avisos ou erros. Testes sequenciais: 241 Core, 17 App e 8 Media, total 266 aprovados, sem falhas ou ignorados. Instalador local conferido pelo SHA-256 registrado nas notas da alpha.17; publicação como Latest inclui os avanços das versões alpha.14 a alpha.17.
+
+## Ins no Error report — 27/11/2026 (2.0.0-alpha.18)
+
+Pedido do usuário: com o Error report focado, `Ins` faz Fix selected errors (atalho novo do VisualSubSyncNET, como o `Del` do Clear & Forget); o item do menu mostra "Ins".
+
+## Instalador alpha.19 — 11/12/2026
+
+Inclui o check Audio sync (end) e a gravação sempre em UTF-8 com BOM (descritos na seção do Audio sync). Build Release sem avisos ou erros; 268 testes aprovados. Instalador local com SHA-256 `7602ba72ead206586fb8431a7a9aa299e457f3f6375b5e12b137f9912c15d361`; README, site e notas (`docs/releases/2.0.0-alpha.19.md`) atualizados. Ainda sem publicação.
